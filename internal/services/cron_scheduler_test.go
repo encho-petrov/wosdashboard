@@ -8,9 +8,9 @@ import (
 )
 
 func TestGetRotationState(t *testing.T) {
-	// We use time.Now() to dynamically calculate the anchor date backwards.
-	// This ensures the test passes regardless of what year/day you run it!
-	now := time.Now()
+	// We use time.Now().UTC() to dynamically calculate the anchor date backwards,
+	// matching GetRotationState's UTC date parsing regardless of local timezone.
+	now := time.Now().UTC()
 
 	t.Run("Day 0: Season 1, Week 1", func(t *testing.T) {
 		// Anchor is today
